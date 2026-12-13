@@ -1,0 +1,11 @@
+{
+  "name": "repairloop",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test",
+    "check": "node --check app.js && node --check core.js"
+  }
+}

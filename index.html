@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b35">
+  <title>RepairLoop — Keep the useful stuff moving</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- THESIS: A visible repair/reuse log helps useful things stay in circulation, without asking people to perform risky repairs.
+  OWN-WORLD: Workshop tally board, graphite ink, signal orange, and precise inventory lines.
+  STORY: Log what happened, choose a qualified next step, and keep the outcome visible.
+  FIRST VIEWPORT: One compact intake form beside a chronological repair/reuse ledger.
+  FORM: Workshop log layout favors real records and explicit safe routing over product dashboards. -->
+  <header class="topbar"><a href="#" class="brand"><span class="brand-symbol">RL</span> RepairLoop</a><div class="top-actions"><span class="local-label">OFFLINE LOG</span><button id="resetButton" class="header-button" type="button">Clear my log</button></div></header>
+  <main class="shell">
+    <section class="intro"><div><h1>Keep useful things<br><span>in circulation.</span></h1><p>Log a repair or reuse decision. This tool records the journey; it never tells you how to open or fix an item.</p></div><div class="hazard-badge"><span aria-hidden="true">!</span><p><strong>Safety first</strong><small>Damaged, hot, smoking, or leaking? Don’t use or open it.</small></p></div></section>
+    <section id="storageNotice" class="notice" role="status" hidden><span id="storageText"></span><button id="recoverButton" class="button" type="button" hidden>Start fresh</button></section>
+    <section id="appArea" class="workspace">
+      <form id="itemForm" class="intake" novalidate>
+        <h2>Start a log entry <span>01</span></h2>
+        <label>What item?<input name="name" maxlength="100" required placeholder="e.g. Desk lamp"></label>
+        <div class="form-row"><label>Type<select name="category" required><option value="">Choose one</option><option>Electronics</option><option>Appliance</option><option>Clothing</option><option>Furniture</option><option>Bike</option><option>Other</option></select></label><label>Logged on<input name="date" type="date" required></label></div>
+        <label>What did you observe?<textarea name="issue" maxlength="600" rows="3" placeholder="Describe the symptom, not a diagnosis."></textarea></label>
+        <label>Safe next step<select name="nextStep" required><option value="">Choose a route</option><option>Check warranty or the maker's official support</option><option>Contact a qualified repair professional</option><option>Ask a local repair or reuse group</option><option>Contact a local collection or recycling service</option></select></label>
+        <p id="formError" class="error" role="alert"></p>
+        <button class="button button-primary" type="submit">Add to the loop <span aria-hidden="true">↗</span></button>
+      </form>
+      <section class="ledger"><div class="ledger-head"><h2>My repair / reuse log</h2><div class="toolbar"><button id="exportButton" class="button" type="button">Export</button><label class="button import-button">Import<input id="importInput" type="file" accept=".json,application/json" hidden></label></div></div><p id="message" class="message" role="status"></p><div id="hazardMessage" class="hazard-message" role="alert" hidden></div><div id="itemList"></div><p id="emptyState" class="empty-state">Your first entry will show up here.</p></section>
+    </section>
+    <footer><span><a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/">Global E-waste Monitor 2024</a> · <a href="https://www.eea.europa.eu/en/topics/in-depth/waste-and-recycling">EEA waste and recycling</a></span><span>Local data · no hazardous DIY steps</span></footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
